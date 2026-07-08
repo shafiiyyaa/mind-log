@@ -18,19 +18,13 @@ class AuthService extends ChangeNotifier {
     required String password,
     required String displayName,
   }) async {
-    final res = await _client.auth.signUp(
+    // Profile otomatis dibuat oleh database trigger (handle_new_user),
+    // jadi di sini kita cukup daftar akunnya saja.
+    return _client.auth.signUp(
       email: email,
       password: password,
       data: {'display_name': displayName},
     );
-    if (res.user != null) {
-      await _client.from('profiles').upsert({
-        'id': res.user!.id,
-        'display_name': displayName,
-        'email': email,
-      });
-    }
-    return res;
   }
 
   Future<AuthResponse> login({required String email, required String password}) {
