@@ -1,17 +1,36 @@
-# mindlog
+# 🌙 DearMe
 
-A new Flutter project.
+**DearMe** is a personal self-reflection and mood tracking web application built with **Flutter (Dart)** and **Supabase**. The app provides a safe and comfortable digital space for users to record their daily emotions, stress levels, and personal journal entries while tracking their emotional journey over time.
 
-## Getting Started
+## ✨ Features
 
-This project is a starting point for a Flutter application.
+- 🔐 Authentication with Supabase (Login & Register)
+- 😊 Daily mood tracking with interactive mood cards
+- 📊 Stress level tracking using a visual slider
+- 📖 Personal journal & diary writing
+- 🗓️ History view (List & Calendar)
+- 🎵 Background music player (Lo-fi, Piano, Ambient, Relaxing)
+- 🎨 Customizable themes (Sakura Pastel, Vintage Journal, Midnight, Nature, Cloud, and more)
+- 🌟 Animated decorative backgrounds with floating emojis
+- 👤 User profile management & logout
+- ☁️ Secure cloud data storage using Supabase
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠️ Tech Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Frontend:** Flutter (Dart)
+- **Backend:** Supabase
+- **Authentication:** Supabase Auth
+- **Database:** Supabase PostgreSQL
+- **Platform:** Web (Responsive), future-ready for Android & iOS
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🎯 Project Goal
+
+DearMe is designed to help users better understand their emotions, build self-awareness, and maintain a private digital journal in a warm, aesthetic, and comforting environment.
+
+## 📸 Preview
+
+Coming soon.
+
+## 🚀 Status
+
+Currently under development.
