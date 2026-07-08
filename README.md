@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # mindlog
 
 A new Flutter project.
@@ -15,3 +16,6 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# mind-log
+>>>>>>> 75335f470f1cf873a51e738ca4d92cce073233dc
