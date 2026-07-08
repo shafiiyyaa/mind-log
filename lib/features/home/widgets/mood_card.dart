@@ -18,34 +18,34 @@ class MoodCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOut,
-        width: 76,
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        width: 72,
+        padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
           color: theme.background,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: selected ? theme.primary : Colors.transparent, width: 2),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: 44,
-              height: 44,
+            Container(
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
                 color: mood.circleColor,
                 shape: BoxShape.circle,
                 boxShadow: selected
-                    ? [BoxShadow(color: theme.primary.withOpacity(0.35), blurRadius: 10, offset: const Offset(0, 4))]
+                    ? [BoxShadow(color: theme.primary.withOpacity(0.35), blurRadius: 8, offset: const Offset(0, 3))]
                     : [],
               ),
               alignment: Alignment.center,
-              child: Text(mood.emoji, style: const TextStyle(fontSize: 22)),
+              child: Text(mood.emoji, style: const TextStyle(fontSize: 20)),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Text(
               mood.label,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 10,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: selected ? theme.primary : theme.textSecondary,
               ),

@@ -15,35 +15,36 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _index = 0;
 
-  static const _screens = [HomeScreen(), HistoryScreen(), ProfileScreen()];
+  Widget _buildScreen(int index) {
+    switch (index) {
+      case 0:
+        return const HomeScreen();
+      case 1:
+        return const HistoryScreen();
+      case 2:
+        return const ProfileScreen();
+      default:
+        return const HomeScreen();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>().theme;
 
     return Scaffold(
-      body: IndexedStack(index: _index, children: _screens),
+      // Dibangun ulang tiap ganti tab -> data selalu ditarik ulang dari Supabase,
+      // jadi Riwayat & Profil selalu nampilin angka terbaru setelah Simpan Catatan.
+      body: _buildScreen(_index),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         backgroundColor: theme.surface,
         indicatorColor: theme.primary.withOpacity(0.18),
         destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home, color: theme.primary),
-            label: 'Beranda',
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.calendar_month_outlined),
-            selectedIcon: Icon(Icons.calendar_month, color: theme.primary),
-            label: 'Riwayat',
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person, color: theme.primary),
-            label: 'Profil',
-          ),
+          NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home, color: theme.primary), label: 'Beranda'),
+          NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: Icon(Icons.calendar_month, color: theme.primary), label: 'Riwayat'),
+          NavigationDestination(icon: const Icon(Icons.person_outline), selectedIcon: Icon(Icons.person, color: theme.primary), label: 'Profil'),
         ],
       ),
     );

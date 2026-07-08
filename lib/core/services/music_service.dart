@@ -4,10 +4,13 @@ import 'package:flutter/foundation.dart';
 class MusicTrack {
   final String title;
   final String category;
-  final String url;
+  final String url; // path relatif di assets/music/
   const MusicTrack({required this.title, required this.category, required this.url});
 }
 
+/// GANTI daftar ini sesuai file musik yang kamu taruh di assets/music/.
+/// Nama di 'url:' harus PERSIS sama dengan nama file fisiknya
+/// (huruf besar/kecil & ekstensi ikut diperhatikan).
 const List<MusicTrack> kMusicTracks = [
   MusicTrack(title: 'Soft Rain Lo-fi', category: 'Lo-fi', url: 'music/lofi_soft_rain.mp3'),
   MusicTrack(title: 'Gentle Piano', category: 'Piano', url: 'music/piano_gentle.mp3'),

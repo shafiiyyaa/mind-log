@@ -39,27 +39,30 @@ class MoodService {
 
   Future<MoodStats> getStats() async {
     final entries = await getAllEntries();
-    if (entries.isEmpty) return const MoodStats(totalEntries: 0, streakDays: 0, avgStress: 0);
+  if (entries.isEmpty) return const MoodStats(totalEntries: 0, streakDays: 0, avgStress: 0);
 
-    final avg = entries.map((e) => e.stressLevel).reduce((a, b) => a + b) / entries.length;
+  final avg = entries.map((e) => e.stressLevel).reduce((a, b) => a + b) / entries.length;
 
-    final sortedDates = entries.map((e) => DateTime(e.date.year, e.date.month, e.date.day)).toSet().toList()
-      ..sort((a, b) => b.compareTo(a));
-    int streak = 0;
-    DateTime cursor = DateTime.now();
-    cursor = DateTime(cursor.year, cursor.month, cursor.day);
-    for (final d in sortedDates) {
-      if (d == cursor || d == cursor.subtract(Duration(days: streak))) {
-        streak++;
-        cursor = d;
-      } else {
-        break;
-      }
+  final uniqueDates = entries.map((e) => DateTime(e.date.year, e.date.month, e.date.day)).toSet().toList()
+    ..sort((a, b) => b.compareTo(a));
+
+  int streak = 0;
+  DateTime expected = DateTime.now();
+  expected = DateTime(expected.year, expected.month, expected.day);
+
+  for (final d in uniqueDates) {
+    if (d == expected) {
+      streak++;
+      expected = expected.subtract(const Duration(days: 1));
+    } else if (d.isBefore(expected)) {
+      break; // ada hari yang bolong, streak berhenti di sini
     }
-
-    return MoodStats(totalEntries: entries.length, streakDays: streak, avgStress: avg);
   }
+
+  return MoodStats(totalEntries: entries.length, streakDays: streak, avgStress: avg);
 }
+ }
+
 
 class MoodStats {
   final int totalEntries;

@@ -66,7 +66,14 @@ class _HomeScreenState extends State<HomeScreen> {
         journalText: _journalCtrl.text.trim(),
       );
       if (!mounted) return;
-      showMindLogSnackBar(context, 'Catatan hari ini tersimpan ✨');
+      showMindLogSnackBar(context, 'Catatan hari ini tersimpan ✨ Cek di Riwayat ya!');
+
+      // Reset form ke kondisi kosong lagi setelah berhasil disimpan
+      setState(() {
+        _selectedMood = null;
+        _stressLevel = 3;
+        _journalCtrl.clear();
+      });
     } catch (e) {
       if (!mounted) return;
       showMindLogSnackBar(context, 'Gagal menyimpan: ${e.toString()}');
@@ -105,7 +112,6 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Header gradient card (sesuai mockup)
             MindLogHeaderCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,7 +135,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Kartu Suasana Hati
                     MindLogCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,11 +142,11 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SectionLabel('Suasana Hati', emoji: '🌈'),
                           const SizedBox(height: 12),
                           SizedBox(
-                            height: 88,
+                            height: 100,
                             child: ListView.separated(
                               scrollDirection: Axis.horizontal,
                               itemCount: kMoodOptions.length,
-                              separatorBuilder: (_, i ) => const SizedBox(width: 10),
+                              separatorBuilder: (_, __) => const SizedBox(width: 10),
                               itemBuilder: (_, i) {
                                 final mood = kMoodOptions[i];
                                 return MoodCard(
@@ -157,13 +162,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 14),
 
-                    // Kartu Tingkat Stres
                     MindLogCard(
                       child: StressSlider(value: _stressLevel, onChanged: (v) => setState(() => _stressLevel = v)),
                     ),
                     const SizedBox(height: 14),
 
-                    // Kartu Journal
                     MindLogCard(
                       child: Stack(
                         children: [
@@ -185,7 +188,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ],
                           ),
-                          // Tombol musik mengambang di pojok kanan bawah kartu
                           Positioned(
                             right: 0,
                             bottom: 0,

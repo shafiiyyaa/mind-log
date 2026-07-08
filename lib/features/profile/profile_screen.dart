@@ -142,19 +142,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  MindLogCard(
-                    child: _MenuRow(icon: Icons.notifications_outlined, title: 'Pengingat harian', subtitle: 'Setiap hari pukul 20:00'),
-                  ),
-                  const SizedBox(height: 12),
-                  MindLogCard(
+                  const MindLogCard(
                     child: _MenuRow(icon: Icons.lock_outline, title: 'Privasi & keamanan', subtitle: 'PIN & kunci app'),
                   ),
                   const SizedBox(height: 12),
-                  MindLogCard(
+                  const MindLogCard(
                     child: _MenuRow(icon: Icons.file_upload_outlined, title: 'Ekspor catatan', subtitle: 'Unduh sebagai PDF'),
                   ),
                   const SizedBox(height: 12),
-                  MindLogCard(
+                  const MindLogCard(
                     child: _MenuRow(icon: Icons.chat_bubble_outline, title: 'Beri masukan', subtitle: 'Bantu kami berkembang'),
                   ),
                   const SizedBox(height: 20),
